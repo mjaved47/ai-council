@@ -138,7 +138,7 @@ test('any other program can take part', async t => {
     if (process.argv[2] === 'fail') { console.error('not signed in'); process.exit(2); }
     if (process.argv[2] === 'silent') { console.log('hello {there}'); process.exit(0); }
     console.log('\\u001b[32mThinking {about} it\\u001b[0m {"summary":"first"}');
-    console.log(JSON.stringify({ type: 'result', result: 'Done: ' + JSON.stringify({ summary: [process.argv[2], input, file, process.cwd() === fs.realpathSync(${JSON.stringify(cwd)})].join('|') }) }));`);
+    console.log(JSON.stringify({ type: 'result', result: 'Done: ' + JSON.stringify({ summary: [process.argv[2], input, file, fs.realpathSync(process.cwd()) === fs.realpathSync(${JSON.stringify(cwd)})].join('|') }) }));`);
   const quoted = `"${script}"`;
   const make = (readArgs, writeArgs = '') => createCommand({ name: 'Mine', program: process.execPath, readArgs, writeArgs });
   const job = { prompt: 'Ünï "quoted" & 100%', cwd, access: 'read', schema: SCHEMAS.work };

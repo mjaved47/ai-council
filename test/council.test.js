@@ -208,8 +208,10 @@ test('simulated agents stay out of real projects once a real agent is connected'
   await assert.rejects(engine.start({ project, task: 'x' }), /at least two agents/);
   await assert.rejects(engine.start({ project, task: 'x', lead: 'codex' }), /still simulated/);
 
-  const demo = path.join(root, 'data', 'demo_project');
-  await copyTree(TEMPLATE, demo);
+  await copyTree(TEMPLATE, path.join(root, 'data', 'demo_project'));
+  // Reached through a link, as on macOS, where the temp folder is one.
+  await fs.symlink(path.join(root, 'data'), path.join(root, 'link'), 'junction');
+  const demo = path.join(root, 'link', 'demo_project');
   agents.claude.run = async args => args.role === 'work' ? SIMULATED.claude.run({ ...args, round: 1 }) : fakes.claude.run(args);
   const mixed = await toDecision(engine, { project: demo });
   assert.equal(mixed.round, 0, 'correct work is not sent back');
@@ -381,7 +383,9 @@ test('runs Gemini safely and reports its errors', async t => {
     if (content.endsWith('denied')) end({ status: 'SUCCESS', response: '', denied_actions: [{ action: 'read_file' }] });
     if (content.endsWith('limit')) end({ status: 'ERROR', error: 'Quota exceeded' });
     const temp = args[args.indexOf('--add-dir') + 1];
-    let blocked = false; try { fs.mkdirSync('.Agents'); } catch { blocked = true; }
+    // Where upper and lower case differ, as on Linux, .Agents is not a folder Antigravity looks in.
+    const names = ['.agents', '.agent', '_agents', '_agent', '.gemini', ...(fs.existsSync('MAIN.C') ? ['.Agents'] : [])];
+    const blocked = names.every(name => { try { fs.mkdirSync(name); return false; } catch { return true; } });
     end({ status: 'SUCCESS', structured_output: { content, blocked, temp, key: process.env.GEMINI_API_KEY ?? null,
       agent: fs.readFileSync(path.join(temp, '.agents', 'agents', 'council.md'), 'utf8'),
       settings: JSON.parse(fs.readFileSync(args[args.indexOf('--settings') + 1], 'utf8')) } });`);

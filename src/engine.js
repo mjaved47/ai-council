@@ -1,5 +1,6 @@
 // The workflow: brainstorm, critique, plan, (user approves), work, validate, fix, (user decides).
 import fs from 'node:fs/promises';
+import { realpathSync } from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { EventEmitter } from 'node:events';
@@ -78,12 +79,18 @@ export class Engine extends EventEmitter {
     return save;
   }
 
+  // demoDir is a real path, but the user may reach the folder through a link or
+  // a short Windows name. A folder that cannot be resolved is not the demo.
+  isDemo(project) {
+    try { return path.relative(this.demoDir, realpathSync.native(project)) === ''; } catch { return false; }
+  }
+
   // Prepared answers would mislead a real agent, so simulated agents only join
   // real ones in the demo project they were written for.
   participants(project) {
     const ids = Object.keys(this.agents);
     const real = ids.filter(id => !this.agents[id].simulated);
-    return !real.length || path.relative(this.demoDir, project) === '' ? ids : real;
+    return !real.length || this.isDemo(project) ? ids : real;
   }
 
   async start({ project, task, mode = 'full', lead, check = '', scenario = 'normal', agents: chosen }) {

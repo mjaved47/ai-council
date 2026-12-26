@@ -33,7 +33,7 @@ export async function createServer({ dataDir = path.join(ROOT, 'data'), port = 4
   const editable = () => { if (!roster) throw new Error('Practice mode always uses the same three agents.'); return roster; };
   const chosenProject = value => {
     const project = path.normalize(String(value ?? '').trim());
-    if (practice && path.relative(demoDir, project) !== '') throw new Error('Practice mode only works on the demo project.');
+    if (practice && !engine.isDemo(project)) throw new Error('Practice mode only works on the demo project.');
     return project;
   };
 
