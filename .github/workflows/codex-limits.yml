@@ -1,0 +1,26 @@
+# Started by hand. Checks that the real Codex sandbox blocks files outside the
+# project copy on each system. It needs no login and uses no plan.
+name: Codex limits
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  limits:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y bubblewrap
+      - run: npm install -g @openai/codex
+      - run: node --input-type=module -e "import { checkLimits } from './src/codex.js'; import { find } from './src/setup.js'; await checkLimits(find('codex')); console.log('The limits hold.');"

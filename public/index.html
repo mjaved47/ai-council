@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>AI Council</title>
+<link rel="icon" href="/logo.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<aside>
+  <h1><a href="/"><img src="/logo.svg" alt="" width="36" height="36">AI Council</a></h1>
+  <form id="new">
+    <label for="task">Task</label>
+    <textarea id="task" rows="5" required placeholder="Describe what you want done"></textarea>
+
+    <label for="project">Project folder</label>
+    <input id="project" list="projects" required spellcheck="false" autocomplete="off">
+    <datalist id="projects"></datalist>
+    <button type="button" class="link" id="demo">Use the demo project</button>
+    <div id="info" role="status"></div>
+
+    <label for="check">Build or test command</label>
+    <input id="check" spellcheck="false" autocomplete="off" placeholder="None">
+    <p class="hint">Runs on this computer in a copy of the project.</p>
+
+    <fieldset>
+      <legend>Who takes part</legend>
+      <div id="agents"></div>
+      <button type="button" class="link" id="manage">Add or remove agents</button>
+      <p class="hint" id="cost"></p>
+    </fieldset>
+
+    <label for="lead">Who does the work</label>
+    <select id="lead"></select>
+
+    <fieldset>
+      <legend>Mode</legend>
+      <label class="choice"><input type="radio" name="mode" value="full" checked><span><b>Full</b> All agents plan, one works, the others check</span></label>
+      <label class="choice"><input type="radio" name="mode" value="quick"><span><b>Quick</b> One works, one checks</span></label>
+    </fieldset>
+
+    <div id="simulation" hidden>
+      <label for="scenario">What happens</label>
+      <select id="scenario"></select>
+    </div>
+
+    <button class="primary" id="start">Start</button>
+    <p class="error" id="formError" role="alert"></p>
+  </form>
+  <nav aria-labelledby="runsTitle">
+    <h2 id="runsTitle">Runs</h2>
+    <ul id="runs"></ul>
+  </nav>
+</aside>
+<main id="main"></main>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

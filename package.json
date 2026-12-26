@@ -1,0 +1,16 @@
+{
+  "name": "ai-council",
+  "version": "1.0.0",
+  "description": "Your AI agents plan a task together, one does it, and the others check it. Works with Claude, Codex, Gemini, local models and API services.",
+  "keywords": ["ai", "coding-agents", "multi-agent", "claude-code", "codex", "gemini", "antigravity", "ollama", "openrouter", "local-llm", "code-review", "local-first"],
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js --open",
+    "practice": "node server.js --open --practice",
+    "doctor": "node server.js --doctor",
+    "test": "node --test \"test/*.test.js\""
+  }
+}

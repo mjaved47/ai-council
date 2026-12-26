@@ -1,0 +1,12 @@
+# Your runs, copies of your projects and your private key
+data/
+
+node_modules/
+.env
+.env.*
+*.log
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AI Council">
+  <rect width="64" height="64" rx="12" fill="#0e2235"/>
+  <g fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M9 14h13v18" stroke="#ffb454"/>
+    <path d="M9 50h13V32" stroke="#ff8fc7"/>
+    <path d="M9 32h13" stroke="#4fd3e0"/>
+    <path d="M22 32h9V17h13v15h11" stroke="#f2f7f8"/>
+  </g>
+</svg>
